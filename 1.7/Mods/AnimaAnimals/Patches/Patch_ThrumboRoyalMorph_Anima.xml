@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Anima thrumboran: a 5% outcome of the thrumboran coming-of-age morph (DZ_ThrumboAdultMorph), only with
+       Anima Animals Combined (Continued) loaded. Keeps the thrumbo body and horn, swaps the hair and skin
+       colours for the anima ones and adds tinderskin. With Genes & More, natural psychic replaces the
+       xenotype's super psy-sensitive. With Phytokin, its anima hair replaces ours (same hair-colour slot)
+       and progressive attunement and barkskin are added. MayRequire list entries handle the additions;
+       the hair swap needs a negative check, so it is a conditional on Phytokin's GeneDef (patches run on
+       the unified XML of every mod, so other mods' defs are visible here).
+       Odds: 90 common / 5 alpha / 5 anima, or with Royal Thrumbos 72 common / 18 royal / 5 alpha / 5 anima.
+       This has to run after Patch_ThrumboRoyalMorph.xml (which sets common to 0.75 and adds the royal branch at
+       0.20). RimWorld 1.7.5026+ applies patch files in file-name order, hence this file's name; earlier builds go
+       by REVERSE LoadFolders order, hence this folder being listed above RoyalThrumbos. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/GeneDef[defName="DZ_ThrumboAdultMorph"]/modExtensions/li[@Class="BigAndSmall.PawnExtension"]/morphTargets</xpath>
+    <value>
+      <li>
+        <!-- grows into anima stock. Colours only for now. -->
+        <morphWeight>0.05</morphWeight>
+        <hediffs>
+          <li>DZ_ThrumboMorphResolved</li>
+        </hediffs>
+        <removeGenes>
+          <li>DZ_ThrumboAdultMorph</li>
+          <li>DZ_Hair_Thrumbo</li>
+          <li>DZ_Skin_Thrumbo</li>
+          <li MayRequire="RedMattis.BigSmall.Core">PsychicAbility_Extreme</li>
+        </removeGenes>
+        <endoGenes>
+          <li>DZ_Hair_AnimaThrumbo</li>
+          <li>DZ_Skin_AnimaThrumbo</li>
+          <li>FireWeakness</li>
+          <li MayRequire="RedMattis.BigSmall.Core">BS_NaturalPsychic</li>
+          <li MayRequire="vanillaracesexpanded.phytokin">VRE_ProgressiveAttunement</li>
+          <li MayRequire="vanillaracesexpanded.phytokin">VRE_BarkSkin</li>
+        </endoGenes>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- Phytokin: its anima hair in place of ours -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/GeneDef[defName="VRE_HairColor_Anima"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/GeneDef[defName="DZ_ThrumboAdultMorph"]/modExtensions/li[@Class="BigAndSmall.PawnExtension"]/morphTargets/li[endoGenes/li[text()="DZ_Skin_AnimaThrumbo"]]/endoGenes/li[text()="DZ_Hair_AnimaThrumbo"]</xpath>
+      <value>
+        <li>VRE_HairColor_Anima</li>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- common stock gives up the anima share: 3 from common and 2 from royal when Royal Thrumbos is loaded,
+       all 5 from common when it is not -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/GeneDef[defName="DZ_ThrumboAdultMorph"]/modExtensions/li[@Class="BigAndSmall.PawnExtension"]/morphTargets/li[endoGenes/li[text()="DZ_CentaurBody_RoyalThrumbo"]]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/GeneDef[defName="DZ_ThrumboAdultMorph"]/modExtensions/li[@Class="BigAndSmall.PawnExtension"]/morphTargets/li[not(endoGenes)]/morphWeight</xpath>
+      <value>
+        <morphWeight>0.72</morphWeight>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationReplace">
+      <xpath>Defs/GeneDef[defName="DZ_ThrumboAdultMorph"]/modExtensions/li[@Class="BigAndSmall.PawnExtension"]/morphTargets/li[not(endoGenes)]/morphWeight</xpath>
+      <value>
+        <morphWeight>0.90</morphWeight>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/GeneDef[defName="DZ_ThrumboAdultMorph"]/modExtensions/li[@Class="BigAndSmall.PawnExtension"]/morphTargets/li[endoGenes/li[text()="DZ_CentaurBody_RoyalThrumbo"]]/morphWeight</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/GeneDef[defName="DZ_ThrumboAdultMorph"]/modExtensions/li[@Class="BigAndSmall.PawnExtension"]/morphTargets/li[endoGenes/li[text()="DZ_CentaurBody_RoyalThrumbo"]]/morphWeight</xpath>
+      <value>
+        <morphWeight>0.18</morphWeight>
+      </value>
+    </match>
+  </Operation>
+
+</Patch>

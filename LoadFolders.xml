@@ -30,6 +30,7 @@
     <li IfModActive="tug.Minotaur.Expanded">1.7/Mods/RoosMinotaur</li>
     <li IfModActive="Euterpe.MilkyTitfuck">1.7/Mods/LactationExpansion</li>
     <li IfModActive="Ludeon.RimWorld.Odyssey">1.7/Mods/Odyssey</li>
+    <li IfModActive="zal.animaanimalscombined">1.7/Mods/AnimaAnimals</li>
     <li IfModActive="Mlie.RoyalThrumbos">Common/Mods/RoyalThrumbos</li>
     <li IfModActive="Mlie.RoyalThrumbos">1.7/Mods/RoyalThrumbos</li>
     <li IfModActive="DanZinagri.AtavismLibraries">1.7/Mods/Atavism</li>

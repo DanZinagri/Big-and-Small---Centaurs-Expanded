@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Anima thrumboran colours. This folder only loads with Anima Animals Combined (Continued)
+       (zal.animaanimalscombined, Workshop 3819113778): nothing here depends on that mod, but an anima
+       thrumbo only exists as a concept with it. Colours are the averages of the brown and green areas of
+       its AnimaThrumbo_east/south/north textures. -->
+
+  <GeneDef ParentName="GeneHairColorBase">
+    <defName>DZ_Hair_AnimaThrumbo</defName>
+    <label>anima-green hair</label>
+    <description>Carriers of this gene grow the pale anima-green pelt of an anima thrumbo.</description>
+    <hairColorOverride>(181, 203, 182)</hairColorOverride>
+    <randomBrightnessFactor>0</randomBrightnessFactor>
+    <displayOrderInCategory>137</displayOrderInCategory>
+  </GeneDef>
+
+  <GeneDef ParentName="GeneSkinColorOverride">
+    <defName>DZ_Skin_AnimaThrumbo</defName>
+    <label>anima-brown skin</label>
+    <labelShortAdj>brown</labelShortAdj>
+    <description>Carriers of this gene have the deep bark-brown hide of an anima thrumbo.</description>
+    <skinColorOverride>(96, 84, 68)</skinColorOverride>
+    <randomBrightnessFactor>0</randomBrightnessFactor>
+    <displayOrderInCategory>95</displayOrderInCategory>
+  </GeneDef>
+
+</Defs>
